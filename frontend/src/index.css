@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-obsidian text-ice font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(40,123,255,.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(118,92,255,.14), transparent 60%);
+  background-attachment: fixed;
+}
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 60px -20px rgba(0,0,0,.8);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn text-navy bg-gradient-to-r from-cyan to-neon hover:shadow-neon hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/15 text-ice hover:bg-white/10; }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-navy/70 px-4 py-3 text-sm text-ice placeholder:text-silver/50
+           focus:outline-none focus:border-cyan focus:ring-1 focus:ring-cyan;
+  }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-silver; }
+  .eyebrow { @apply font-mono text-xs uppercase tracking-[0.25em] text-cyan; }
+  .h-display { @apply font-display font-bold tracking-tight; }
+}
+.scanline { background: linear-gradient(180deg, transparent, rgba(0,229,255,.55), transparent); }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
